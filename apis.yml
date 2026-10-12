@@ -1,23 +1,69 @@
 aid: cruisebound
+
 name: Cruisebound
-description: 'Cruisebound is a company surfaced via the API Evangelist harvest backlog (source: secondary-market)
-  and added to the network as a stub for full-pipeline profiling.'
+
+description: Cruisebound is a startup focused on providing innovative travel solutions that integrate cruise booking, itinerary planning, and
+  personalized travel experiences. The company aims to simplify the cruise selection process through a user-friendly platform, leveraging APIs
+  to connect travelers with cruise lines, ports, and ancillary services. While still in early stages, Cruisebound is building its digital infrastructure
+  to offer developers access to travel data and booking capabilities, positioning itself as a future player in the maritime tourism ecosystem.
+
 url: https://raw.githubusercontent.com/api-evangelist/cruisebound/refs/heads/main/apis.yml
+
 x-type: company
+
 x-source: harvest:secondary-market
-x-tier: stub
-x-tier-reason: harvest
+
+x-tier: profiled
+x-tier-reason: enrichment pass 2026-10-11 (modular-v1; was harvest)
+
 specificationVersion: '0.20'
+
 created: '2026-10-11'
+
 modified: '2026-10-11'
+
 tags:
 - Company
-apis: []
+- Travel
+- Cruise
+- Booking
+- API
+
 maintainers:
 - FN: Kin Lane
   email: kin@apievangelist.com
 - FN: APIs.json
   email: info@apis.io
+
 common:
+- type: Hosts
+  url: hosts/cruisebound-hosts.yml
+- type: Vendors
+  url: vendors/cruisebound-vendors.yml
+- type: DomainSecurity
+  url: security/cruisebound-domain-security.yml
 - type: Website
   url: https://equityzen.com/company/cruisebound
+
+apis:
+- name: Cruisebound API
+  description: API for Cruisebound platform providing cruise booking and travel data.
+  humanURL: https://www.cruisebound.com
+  baseURL: https://api.cruisebound.com
+  properties: []
+  aid: cruisebound:cruisebound-api
+
+x-coverage:
+  state: gated
+  reason: partner-login
+  detail: OpenAPI spec at https://api.cruisebound.com/openapi.json requires Bearer authentication.
+  evidence:
+  - url: https://api.cruisebound.com/openapi.json
+    status: 401
+  checked: '2026-10-12'
+x-enrichment:
+  date: '2026-10-11'
+  status: enriched
+  artifacts_added: 6
+  pass: modular-v1
+  engine: identity=local,contract=local,surfaces=local,docs=local,regulatory=local
