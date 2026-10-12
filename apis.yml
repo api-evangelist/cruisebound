@@ -43,8 +43,7 @@ common:
 - type: DomainSecurity
   url: security/cruisebound-domain-security.yml
 - type: Website
-  url: https://equityzen.com/company/cruisebound
-
+  url: https://www.cruisebound.com
 apis:
 - name: Cruisebound API
   description: API for Cruisebound platform providing cruise booking and travel data.
